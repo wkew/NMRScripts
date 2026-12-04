@@ -5,6 +5,8 @@ _topspin_dark_palette = 'IyBUb3BTcGluIFByb2Nlc3NpbmcgNS4wLjAgU3dpbmcgdGhlbWUsIGx
 _topspin_dark_graphite = 'IyBHcmFwaGl0ZSBzcGVjdHJ1bSBjb2xvcnMgZm9yIHRoZSBUb3BTcGluIGRhcmstbW9kZSBpbnN0YWxsZXIuCiMgVXNlIGtleXMgc2hhcmVkIGJ5IEJydWtlciBEYXJrIGFuZCBMaWdodCBzbyBzd2l0Y2hpbmcgc2NoZW1lcyByZXBsYWNlcyB0aGVtIGFsbC4KU1BFQ1RSVU1fQkFDS0dST1VORF9DT0xPUj0yNSAyOCAzMwpCQUNLR1JPVU5EX0NPTE9SPTI1IDI4IDMzCkFYSVNfQkFDS0dST1VORF9DT0xPUj0zNSA0MCA0OQpBWElTX0NPTE9SPTE5MSAyMDEgMjE0CkFYSVNfR1JJRF9DT0xPUj01MiA2MSA3MgpUSVRMRV9DT0xPUj0xNjkgMTgwIDE5NApDVVJTT1JfQ09MT1I9MTYxIDE3MyAxODgKWk9PTV9BUkVBX0xJTkVfQ09MT1I9MTYxIDE3MyAxODgKREFUQV9DT0xPUl8xPTE1MiAxNzMgMTk1CkNPTlRPVVJfQ09MT1JfUE9TXzE9MTE0IDIwMSAyMTMKQ09OVE9VUl9DT0xPUl9ORUdfMT0yMzcgMTY4IDEyMQoKIyBSZXRhaW4gQnJ1a2VyIERhcmsgY29sb3JzIGZvciBhZGRpdGlvbmFsIG92ZXJsYWlkIGRhdGFzZXRzLgpEQVRBX0NPTE9SXzI9MjU1IDc3IDgyCkRBVEFfQ09MT1JfMz0yNTUgMjM4IDUxCkRBVEFfQ09MT1JfND00NiAyMzAgNDYKREFUQV9DT0xPUl81PTE1MiAyNTUgMjU1CkRBVEFfQ09MT1JfNj0yNTUgMTAyIDIzNQpEQVRBX0NPTE9SXzc9MjU1IDE2OSAxNDAKREFUQV9DT0xPUl84PTE4NyAyNTUgNTEKQ09OVE9VUl9DT0xPUl9QT1NfMj0yNTUgNzcgODIKQ09OVE9VUl9DT0xPUl9ORUdfMj0yNTUgMTAyIDIzNQpDT05UT1VSX0NPTE9SX1BPU18zPTI1NSAyMzggNTEKQ09OVE9VUl9DT0xPUl9ORUdfMz0yNTUgMTY5IDE0MApDT05UT1VSX0NPTE9SX1BPU180PTQ2IDIzMCA0NgpDT05UT1VSX0NPTE9SX05FR180PTE4NyAyNTUgNTEK'
 _topspin_hot_pink_app = 'IyBIb3QgUGluayBvdmVycmlkZXMgbGF5ZXJlZCBvbiB0aGUgc3RhbmRhcmQgZGFyayBhcHAgdGhlbWUuCkBiYWNrZ3JvdW5kID0gIzI0MTkyMwpAY29tcG9uZW50QmFja2dyb3VuZCA9ICMxYzE0MWQKQGZvcmVncm91bmQgPSAjZmZmMWY4CkBkaXNhYmxlZEZvcmVncm91bmQgPSAjYjY5NmFlCkBzZWxlY3Rpb25CYWNrZ3JvdW5kID0gIzY1MzQ1MQpAYWNjZW50Q29sb3IgPSAjZmY0ZmEzCkBhY2NlbnRIb3ZlciA9ICNmZjc4YjcKQGFjY2VudEZvcmVncm91bmQgPSAjMjUwYzFjCkBtZW51QmFja2dyb3VuZCA9ICMzMzIzMzEKQG1lbnVIb3ZlckJhY2tncm91bmQgPSBAc2VsZWN0aW9uQmFja2dyb3VuZApAbWVudUJvcmRlckNvbG9yID0gIzkyNjc4MwpAaG92ZXJCb3JkZXJDb2xvciA9ICNmZmE4ZDIKQGVkZ2UgPSBAbWVudUJvcmRlckNvbG9yCkByYWlzZWQgPSAjMzMyMzMxCkBtdXRlZCA9ICNkM2I4Y2IKQHRvcEhlYWRlckJhY2tncm91bmQgPSAjMzUxNzJlCkB0b3BIZWFkZXJBY3RpdmUgPSBAc2VsZWN0aW9uQmFja2dyb3VuZApAdG9wSGVhZGVyMkJhY2tncm91bmQgPSBAdG9wSGVhZGVyQmFja2dyb3VuZApAdG9wSGVhZGVyMkFjdGl2ZSA9IEBzZWxlY3Rpb25CYWNrZ3JvdW5kCkB0b3BIZWFkZXJGb3JlZ3JvdW5kID0gQGZvcmVncm91bmQKQHRvcEhlYWRlckFjdGl2ZUZvcmVncm91bmQgPSBAZm9yZWdyb3VuZAoKQ29tcG9uZW50LmZvY3VzQ29sb3IgPSBAaG92ZXJCb3JkZXJDb2xvcgpDb21wb25lbnQuZm9jdXNlZEJvcmRlckNvbG9yID0gQGhvdmVyQm9yZGVyQ29sb3IKVG9vbEJhci5iYWNrZ3JvdW5kID0gQHRvcEhlYWRlckJhY2tncm91bmQKVGV4dEZpZWxkLmJhY2tncm91bmQgPSBAY29tcG9uZW50QmFja2dyb3VuZApCcm93c2VyVGFiUGFuZS51bmRlcmxpbmVDb2xvciA9IEBhY2NlbnRDb2xvcgpEYXRhc2V0UGFuZS51bmRlcmxpbmVDb2xvciA9IEBhY2NlbnRDb2xvcgpCdXR0b24uZGVmYXVsdC5iYWNrZ3JvdW5kID0gQGFjY2VudENvbG9yCkJ1dHRvbi5kZWZhdWx0LmZvcmVncm91bmQgPSBAYWNjZW50Rm9yZWdyb3VuZApCdXR0b24uZGVmYXVsdC5ob3ZlckJhY2tncm91bmQgPSBAYWNjZW50SG92ZXIKQnV0dG9uLmRlZmF1bHQuZm9jdXNlZEJhY2tncm91bmQgPSBAYWNjZW50SG92ZXIKQnV0dG9uLmRlZmF1bHQucHJlc3NlZEJhY2tncm91bmQgPSBAYWNjZW50SG92ZXIKQnV0dG9uLnRvb2xiYXIuZm9jdXNDb2xvciA9IEBob3ZlckJvcmRlckNvbG9yClRvZ2dsZUJ1dHRvbi5zZWxlY3RlZEJhY2tncm91bmQgPSBAc2VsZWN0aW9uQmFja2dyb3VuZApDaGVja0JveC5pY29uLnNlbGVjdGVkQmFja2dyb3VuZCA9IEBhY2NlbnRDb2xvcgpDaGVja0JveC5pY29uLnNlbGVjdGVkQm9yZGVyQ29sb3IgPSBAYWNjZW50Q29sb3IKQ2hlY2tCb3guaWNvbi5jaGVja21hcmtDb2xvciA9IEBhY2NlbnRGb3JlZ3JvdW5kCltzdHlsZV1QYW5lbC5Db250YWluZXIgPSBiYWNrZ3JvdW5kOiBAcmFpc2VkCltzdHlsZV1QYW5lbC5EaWFCdXR0b25zQ29udGFpbmVyID0gYmFja2dyb3VuZDogQHJhaXNlZDsgYm9yZGVyOiBkZS5icnVrZXIubm1yLmp1dGlsLnN3aW5nZXh0LkRpYUJ1dHRvbnNTZXBhcmF0b3IKW3N0eWxlXS5EaWFCdXR0b25zID0gYmFja2dyb3VuZDogQHJhaXNlZAo='
 _topspin_hot_pink_spectra = 'IyBUb3BTcGluIHNwZWN0cnVtIHByZXNldC4gVXNlIGtleXMgc2hhcmVkIGJ5IEJydWtlciBEYXJrIGFuZCBMaWdodC4KU1BFQ1RSVU1fQkFDS0dST1VORF9DT0xPUj0yNyAyMSAzMApCQUNLR1JPVU5EX0NPTE9SPTI3IDIxIDMwCkFYSVNfQkFDS0dST1VORF9DT0xPUj00MyAyOSA0NApBWElTX0NPTE9SPTIzMyAyMTYgMjMxCkFYSVNfR1JJRF9DT0xPUj03MyA1NSA3NQpUSVRMRV9DT0xPUj0yMDcgMTg0IDIwNwpDVVJTT1JfQ09MT1I9MjQ5IDIxMSAyMzMKWk9PTV9BUkVBX0xJTkVfQ09MT1I9MjQ5IDIxMSAyMzMKREFUQV9DT0xPUl8xPTI1NSAxMDkgMTc5CkNPTlRPVVJfQ09MT1JfUE9TXzE9MjU1IDEwOSAxNzkKQ09OVE9VUl9DT0xPUl9ORUdfMT0xMTUgMjIwIDIyNwoKIyBSZXRhaW4gQnJ1a2VyIERhcmsgY29sb3JzIGZvciBhZGRpdGlvbmFsIG92ZXJsYWlkIGRhdGFzZXRzLgpEQVRBX0NPTE9SXzI9MjU1IDc3IDgyCkRBVEFfQ09MT1JfMz0yNTUgMjM4IDUxCkRBVEFfQ09MT1JfND00NiAyMzAgNDYKREFUQV9DT0xPUl81PTE1MiAyNTUgMjU1CkRBVEFfQ09MT1JfNj0yNTUgMTAyIDIzNQpEQVRBX0NPTE9SXzc9MjU1IDE2OSAxNDAKREFUQV9DT0xPUl84PTE4NyAyNTUgNTEKQ09OVE9VUl9DT0xPUl9QT1NfMj0yNTUgNzcgODIKQ09OVE9VUl9DT0xPUl9ORUdfMj0yNTUgMTAyIDIzNQpDT05UT1VSX0NPTE9SX1BPU18zPTI1NSAyMzggNTEKQ09OVE9VUl9DT0xPUl9ORUdfMz0yNTUgMTY5IDE0MApDT05UT1VSX0NPTE9SX1BPU180PTQ2IDIzMCA0NgpDT05UT1VSX0NPTE9SX05FR180PTE4NyAyNTUgNTEK'
+_topspin_hot_pink_light_app = 'IyBMaWdodCBvdmVycmlkZXMgZm9yIHRoZSBIb3QgUGluayBhcHAgdGhlbWUuCkBiYXNlVGhlbWUgPSBsaWdodApAYmFja2dyb3VuZCA9ICNmZmYwZjcKQGNvbXBvbmVudEJhY2tncm91bmQgPSAjZmZmYmZkCkBmb3JlZ3JvdW5kID0gIzMzMTgyYQpAZGlzYWJsZWRGb3JlZ3JvdW5kID0gIzgwNjc3OApAc2VsZWN0aW9uQmFja2dyb3VuZCA9ICNmN2NkZTQKQGFjY2VudENvbG9yID0gI2U5MmY4YQpAYWNjZW50SG92ZXIgPSAjZmY2NGFkCkBhY2NlbnRGb3JlZ3JvdW5kID0gIzI0MGMxZQpAbWVudUJhY2tncm91bmQgPSAjZmZmYWZkCkBtZW51Qm9yZGVyQ29sb3IgPSAjYTg3Njk0CkBob3ZlckJvcmRlckNvbG9yID0gI2E4MGU1OApAcmFpc2VkID0gI2ZmZmFmZApAbXV0ZWQgPSAjNjM0NjU4CkB0b3BIZWFkZXJCYWNrZ3JvdW5kID0gI2ZiZGJlZQpAdG9wSGVhZGVyQWN0aXZlID0gI2Y0YjhkNwoKQnJvd3NlclRhYlBhbmUudW5kZXJsaW5lQ29sb3IgPSBAaG92ZXJCb3JkZXJDb2xvcgpEYXRhc2V0UGFuZS51bmRlcmxpbmVDb2xvciA9IEBob3ZlckJvcmRlckNvbG9yCg=='
+_topspin_hot_pink_light_spectra = 'IyBVc2Uga2V5cyBzaGFyZWQgYnkgQnJ1a2VyIERhcmsgYW5kIExpZ2h0IHNvIHN3aXRjaGluZyBjbGVhcnMgdGhpcyBwcmVzZXQuClNQRUNUUlVNX0JBQ0tHUk9VTkRfQ09MT1I9MjU1IDI1MCAyNTMKQkFDS0dST1VORF9DT0xPUj0yNTUgMjUwIDI1MwpBWElTX0JBQ0tHUk9VTkRfQ09MT1I9MjUwIDIyOCAyNDEKQVhJU19DT0xPUj03MyAzNyA1OApBWElTX0dSSURfQ09MT1I9MjIyIDE5MSAyMTAKVElUTEVfQ09MT1I9MTE1IDQ4IDc4CkNVUlNPUl9DT0xPUj0xMzkgMTcgNzYKWk9PTV9BUkVBX0xJTkVfQ09MT1I9MTM5IDE3IDc2CkRBVEFfQ09MT1JfMT0xNzMgMTggOTMKQ09OVE9VUl9DT0xPUl9QT1NfMT0xNzMgMTggOTMKQ09OVE9VUl9DT0xPUl9ORUdfMT0wIDExNSAxMTEKCiMgQWRkaXRpb25hbCBvdmVybGF5cyB1c2UgZGlzdGluY3QgY29sb3JzIHN1aXRlZCB0byB0aGUgbGlnaHQgY2FudmFzLgpEQVRBX0NPTE9SXzI9MzYgNzQgMTUwCkRBVEFfQ09MT1JfMz0xMzIgNzkgMApEQVRBX0NPTE9SXzQ9ODYgNDUgMTQxCkRBVEFfQ09MT1JfNT0wIDExNSAxMTEKREFUQV9DT0xPUl82PTE1NSA1NSAxMgpEQVRBX0NPTE9SXzc9NzYgODcgMTA1CkRBVEFfQ09MT1JfOD03NiAxMDUgMjkKQ09OVE9VUl9DT0xPUl9QT1NfMj0zNiA3NCAxNTAKQ09OVE9VUl9DT0xPUl9ORUdfMj0xNTUgNTUgMTIKQ09OVE9VUl9DT0xPUl9QT1NfMz0xMzIgNzkgMApDT05UT1VSX0NPTE9SX05FR18zPTc2IDg3IDEwNQpDT05UT1VSX0NPTE9SX1BPU180PTg2IDQ1IDE0MQpDT05UT1VSX0NPTE9SX05FR180PTc2IDEwNSAyOQo='
 
 """Source for the standalone TopSpin xpy installer."""
 
@@ -182,8 +184,10 @@ class InstallProfile(object):
                 restore_properties(theme, previous["theme_edits"])
                 before_theme = store_properties(theme) if not theme.isEmpty() else None
         overlay = load_properties(b64decode(_topspin_dark_palette), "utf-8")
-        if app_theme == "Hot Pink":
+        if app_theme in ("Hot Pink", "Hot Pink Light"):
             overlay.putAll(load_properties(b64decode(_topspin_hot_pink_app), "utf-8"))
+        if app_theme == "Hot Pink Light":
+            overlay.putAll(load_properties(b64decode(_topspin_hot_pink_light_app), "utf-8"))
         original = property_values(theme)
         edits = {}
         for key, value in property_values(overlay).items():
@@ -211,6 +215,9 @@ class InstallProfile(object):
             "macro": previous_macro,
             "preferences": previous["preferences"] if previous is not None else {},
         }
+        # Windows xpy can report a drive path with a leading slash, such as /C:/scripts/...
+        if re.match(r"^/[a-zA-Z]:[/\\]", script):
+            script = script[1:]
         copy_script = File(self.script).getCanonicalFile() != File(script).getCanonicalFile()
         if copy_script:
             payload = read_bytes(script)
@@ -357,9 +364,9 @@ def installer_main(version):
     if globals().get("_topspin_dark_autostart"):
         def startup():
             profile = InstallProfile()
-            if profile.state is not None and FlatLaf.isLafDark():
-                apply_dark_mode(RecordedPreferences(profile),
-                                hot_pink=profile.state.get("app_theme") == "Hot Pink",
+            if profile.state is not None:
+                apply_app_theme(RecordedPreferences(profile),
+                                app_theme=profile.state.get("app_theme", "Dark"),
                                 default_dark_spectra=profile.state.get("default_dark_spectra", True))
         SwingUtilities.invokeLater(startup)
         return
@@ -369,13 +376,21 @@ def installer_main(version):
     actions = [
         ("Install Dark app theme", "install"),
         ("Install Hot Pink app theme", "hot-pink-app"),
+        ("Install Hot Pink Light app theme", "hot-pink-light-app"),
         ("Add Graphite spectrum preset", "graphite"),
         ("Add Hot Pink spectrum preset", "hot-pink-spectra"),
+        ("Add Hot Pink Light spectrum preset", "hot-pink-light-spectra"),
         ("Remove installed app theme", "remove"),
     ]
+    app_themes = {
+        "install": "Dark",
+        "hot-pink-app": "Hot Pink",
+        "hot-pink-light-app": "Hot Pink Light",
+    }
     presets = {
         "graphite": ("Graphite", _topspin_dark_graphite),
         "hot-pink-spectra": ("Hot Pink", _topspin_hot_pink_spectra),
+        "hot-pink-light-spectra": ("Hot Pink Light", _topspin_hot_pink_light_spectra),
     }
     def run():
         try:
@@ -393,17 +408,18 @@ def installer_main(version):
                 choice = ""
             remove_preset = choice.startswith("remove-") and choice[7:] in presets
             if choice not in dict(actions).values() and not remove_preset:
-                raise ValueError("Use xpy with no arguments, install, hot-pink-app, graphite, "
-                                 "hot-pink-spectra, remove, remove-graphite, or remove-hot-pink-spectra.")
+                raise ValueError("Use xpy with no arguments, install, hot-pink-app, hot-pink-light-app, "
+                                 "graphite, hot-pink-spectra, hot-pink-light-spectra, remove, "
+                                 "or remove- followed by a spectrum preset command.")
 
             if choice != "remove" and not remove_preset and version not in TESTED_VERSIONS:
                 JOptionPane.showMessageDialog(
                     None, "Dark mode is untested on TopSpin %s." % version,
                     "TopSpin Dark Mode", JOptionPane.WARNING_MESSAGE)
             profile = InstallProfile()
-            if choice in ("install", "hot-pink-app"):
+            if choice in app_themes:
                 message = profile.install(globals().get("__file__") or sys.argv[0],
-                                          "Hot Pink" if choice == "hot-pink-app" else "Dark")
+                                          app_themes[choice])
             elif choice == "remove":
                 message = profile.remove()
             else:
@@ -426,7 +442,7 @@ _topspin_dark_version = preflight_version()
 if _topspin_dark_version is not None:
     try:
         from de.bruker.nmr.mfw.theme import MfwPropertiesLaf
-        """Initialize readable icons, browser results and spectra in the dark profile."""
+        """Initialize themed icons, browser results and spectrum defaults."""
 
         from java.awt import AWTEvent, Color, Container, Toolkit, Window
         from java.awt.event import AWTEventListener, WindowEvent
@@ -449,13 +465,28 @@ if _topspin_dark_version is not None:
             ("BROWSER_TITLE_COLOR", "136 136 136", "191 203 218"),
             ("BROWSER_DATE_COLOR", "215 107 0", "248 203 143"),
         )
-        HOT_PINK_BROWSER_COLORS = {
-            "BROWSER_1D_COLOR": "255 241 248",
-            "BROWSER_2D_COLOR": "162 226 232",
-            "BROWSER_3D_COLOR": "182 226 191",
-            "BROWSER_ND_COLOR": "255 168 210",
-            "BROWSER_TITLE_COLOR": "211 184 203",
-            "BROWSER_DATE_COLOR": "248 203 143",
+        BROWSER_THEME_COLORS = {
+            "Hot Pink": {
+                "BROWSER_1D_COLOR": "255 241 248",
+                "BROWSER_2D_COLOR": "162 226 232",
+                "BROWSER_3D_COLOR": "182 226 191",
+                "BROWSER_ND_COLOR": "255 168 210",
+                "BROWSER_TITLE_COLOR": "211 184 203",
+                "BROWSER_DATE_COLOR": "248 203 143",
+            },
+            "Hot Pink Light": {
+                "BROWSER_1D_COLOR": "51 24 42",
+                "BROWSER_2D_COLOR": "35 63 118",
+                "BROWSER_3D_COLOR": "36 83 55",
+                "BROWSER_ND_COLOR": "122 27 86",
+                "BROWSER_TITLE_COLOR": "99 70 88",
+                "BROWSER_DATE_COLOR": "116 65 23",
+            },
+        }
+        ICON_COLORS = {
+            "Dark": 0xC6CFDC,
+            "Hot Pink": 0xECD5E5,
+            "Hot Pink Light": 0x49253A,
         }
         PREFERENCES_SEARCH_PANEL = Class.forName("bruker.bio.topspin.bfw.gui.pref.SetP$SearchPanel")
 
@@ -475,15 +506,16 @@ if _topspin_dark_version is not None:
                     theme_preferences_search(event.getWindow())
 
 
-        def configure_browser(properties, hot_pink):
+        def configure_browser(properties, app_theme):
             layout = UISettings.layoutProp
             recorded = hasattr(properties, "browser_colors")
             owned = properties.browser_colors() if recorded else {}
+            theme_colors = BROWSER_THEME_COLORS.get(app_theme, {})
             changed = []
             for key, stock, dark in BROWSER_COLORS:
                 default = "BG=" + stock
                 current = layout.getProperty(key, default)
-                target = "BG=" + (HOT_PINK_BROWSER_COLORS[key] if hot_pink else dark)
+                target = "BG=" + theme_colors.get(key, dark)
                 if current == owned.get(key, default) and current != target:
                     layout.setProperty(key, target)
                     changed.append(key)
@@ -521,15 +553,15 @@ if _topspin_dark_version is not None:
                         UtilSel.orderAction(panel, "PropertiesChanged", dark)
 
 
-        def apply_dark_mode(properties=None, hot_pink=False, default_dark_spectra=True):
-            if not FlatLaf.isLafDark():
+        def apply_app_theme(properties=None, app_theme="Dark", default_dark_spectra=True):
+            if FlatLaf.isLafDark() != (app_theme != "Hot Pink Light"):
                 return
 
-            FlatSVGIcon.ColorFilter.getInstance().add(Color(0x333333), Color(0xECD5E5 if hot_pink else 0xC6CFDC))
+            FlatSVGIcon.ColorFilter.getInstance().add(Color(0x333333), Color(ICON_COLORS[app_theme]))
             if properties is None:
                 properties = UtilProp.getInstance()
-            configure_browser(properties, hot_pink)
-            if default_dark_spectra:
+            configure_browser(properties, app_theme)
+            if app_theme == "Dark" and default_dark_spectra:
                 configure_spectra(properties)
             listener_key = "Arcade.darkPreferencesSearchColors"
             if UIManager.get(listener_key) is None:
@@ -543,7 +575,7 @@ if _topspin_dark_version is not None:
 
 
         if not globals().get("_topspin_dark_installer"):
-            SwingUtilities.invokeLater(apply_dark_mode)
+            SwingUtilities.invokeLater(apply_app_theme)
     except (ImportError, ClassNotFoundException, LinkageError) as error:
         report_startup_issue("TopSpin %s is missing a dark-mode hook: %s"
                              % (_topspin_dark_version, error))
