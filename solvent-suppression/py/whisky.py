@@ -28,6 +28,11 @@ def current_dataset():
 
 
 def select_dataset(dataset):
+    # RE opens a modal chooser for a missing experiment, and for a missing dataset name
+    # CURDATA() reports the target while reads still use the previous experiment.
+    name, expno, procno, disk = dataset
+    if not os.path.isdir(os.path.join(disk, name, expno, "pdata", procno)):
+        raise ValueError("Missing %s experiment %s procno %s under %s." % (name, expno, procno, disk))
     RE(dataset)
     selected = current_dataset()
     if (selected[:3] != dataset[:3] or
