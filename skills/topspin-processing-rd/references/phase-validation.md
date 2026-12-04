@@ -36,7 +36,7 @@ assert abs(coefficient(expected, 1) - 4) < 1e-12
 assert abs(coefficient(conjugated, 1)) < 1e-12
 assert abs(coefficient(conjugated, 3) - 4) < 1e-12
 
-# Magnitude agrees even when the real peak has the opposite sign.
+# Magnitude-only scoring cannot detect a sign inversion.
 inverted = tuple(-sample for sample in expected)
 assert abs(coefficient(inverted, 1) + 4) < 1e-12
 assert abs(abs(coefficient(inverted, 1)) - abs(coefficient(expected, 1))) < 1e-12
