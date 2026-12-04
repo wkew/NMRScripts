@@ -1,0 +1,24 @@
+## Wavemaker parameter file.
+## PULPROG: whisky.du
+
+ethanol_exact_S13-0091:f1
+  cw(50100 us, 0 Hz; B1max=14.028284418 Hz) cw(50100 us, -1477.174733670 Hz, 1.161748236 deg; B1max=14.028284418 Hz)
+  np=1000
+  stepsize = 50.1 us
+  BS=0
+  nuc = 1H
+  p90 = 8.44 us
+  pl = 6.8549 W
+  BF = 600.75 MHz
+  ofs = 0 Hz
+
+carbon_exact_S13-0091:f2
+  cw(2457 us, 3050.933979447 Hz; AM=cos, B1max=195.785971759 Hz)
+  np=504
+  stepsize = 4.875 us
+  BS=0
+  nuc = 13C
+  p90 = 12 us
+  pl = 103.99 W
+  BF = 151.05870765 MHz
+  ofs = 0 Hz
