@@ -19,7 +19,7 @@ These skills capture workflows that recur when building TopSpin add-ons, evaluat
 | Translate AU, Jython and Python 3 calls | [API equivalents](topspin-legacy-migration/references/api-equivalents.md) maps the common calls. [fake_topspin.py](topspin-legacy-migration/scripts/fake_topspin.py) replays a Jython script with a recording fake. |
 | Author and deploy acquisition resources | [Pulse programs, parameter sets, CPD, and waveforms](topspin-integration/references/acquisition-resources.md) covers deployment and calibration checks. |
 
-The scripts need CPython 3.9+ (the reader also needs numpy). Run each folder's tests with `python -m pytest -q` from its `scripts` directory. Tests that use TopSpin's shipped `examdata` or this repository's `whisky.py` skip when those files are absent.
+The scripts need CPython 3.9+ and the reader needs NumPy. The test suites need pytest. Run each folder's tests with `python -m pytest -q` from its `scripts` directory. Tests that use TopSpin's shipped `examdata` or this repository's `whisky.py` skip when those files are absent.
 
 Put repository-wide working rules in that repository’s `AGENTS.md`. Test commands, approved execution environments, and working-directory conventions are examples. Keep version-specific recipes and experimental findings in project documentation. Put a procedure in a skill when it applies across repositories and saves an agent from having to rediscover consequential decisions.
 

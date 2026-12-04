@@ -38,6 +38,10 @@ COMMAND_MACROS = ("ABS", "APK", "APK0", "APK1", "APKF", "EF", "EFP", "EM", "FP",
 _PARAMETER = re.compile(r"^(?:(status|\d+s?)\s+)?(.+)$", re.IGNORECASE)
 
 
+class _TopSpinExit(SystemExit):
+    """End a replay through the fake's EXIT() function."""
+
+
 class CommandResult:
     def __init__(self, result):
         self._result = result
@@ -197,7 +201,7 @@ class FakeTopSpin:
 
     def EXIT(self):  # noqa: N802
         self._log("EXIT")
-        raise SystemExit(0)
+        raise _TopSpinExit(0)
 
     # ----- running scripts ---------------------------------------------
     def namespace(self, extra: dict | None = None) -> dict:
@@ -222,7 +226,7 @@ class FakeTopSpin:
         sys.argv = [str(path), *map(str, args)]
         try:
             exec(compile(path.read_text(encoding="utf-8"), str(path), "exec"), namespace)
-        except SystemExit:
+        except _TopSpinExit:
             pass
         finally:
             sys.argv = saved

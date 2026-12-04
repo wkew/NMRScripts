@@ -1,6 +1,6 @@
 ---
 name: topspin-integration
-description: Discover, build, debug, or verify TopSpin integrations. Use for AU, Jython and xpy, Python 3 and xpy3, the TopSpin network service, configuration and deployment layout, version compatibility, native displays, and agent-driven processing.
+description: Discover, build, debug, or verify TopSpin integrations. Use for AU, Jython and xpy, Python 3 and xpy3, the TopSpin network service, configuration and deployment layout, pulse programs, parameter sets, CPD, shaped pulses, version compatibility, native displays, and agent-driven processing.
 ---
 
 # Integrate with TopSpin

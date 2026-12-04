@@ -1,7 +1,7 @@
 """Minimal, dependency-light reader for saved Bruker NMR datasets.
 
 Implements the rules in ../references/bruker-data-facts.md:
-JCAMP-DX parameters with arrays, raw records padded to 1024 bytes, int32 or
+JCAMP-DX parameters with arrays, validated raw record sizes, int32 or
 float64 storage in either byte order, NC/NC_proc scaling, tiled (XDIM)
 processed nD data, the processed ppm axis and the NUS schedule.
 
@@ -79,7 +79,9 @@ def read_jcamp(path) -> dict:
 
 
 def _dtype(type_code: int, byte_order: int) -> np.dtype:
-    endian = "<" if int(byte_order) == 0 else ">"
+    if byte_order not in (0, 1):
+        raise ValueError(f"Unsupported byte order code {byte_order}")
+    endian = "<" if byte_order == 0 else ">"
     if int(type_code) == 0:
         return np.dtype(endian + "i4")
     if int(type_code) == 2:
@@ -94,28 +96,58 @@ def _experiment(path) -> Path:
     return path
 
 
-def read_raw(expdir) -> np.ndarray:
-    """Return raw records as complex values, shape (records, TD // 2).
+def read_raw(expdir, *, padded: bool = True) -> np.ndarray:
+    """Read a complete fid or ser as (records, samples).
 
-    A 1D fid returns one record. Padding to the 1024-byte record boundary is removed.
+    Use padded=False only when the source is known to store unpadded records.
+    Real modes return float64, and interleaved modes return complex128.
     """
     expdir = _experiment(expdir)
     acqus = read_jcamp(expdir / "acqus")
     data_file = expdir / ("ser" if (expdir / "ser").exists() else "fid")
     dtype = _dtype(acqus["DTYPA"], acqus["BYTORDA"])
-    td = int(acqus["TD"])
-    if td % 2:
-        raise ValueError(f"TD={td} is odd; expected interleaved real and imaginary points")
-    stride = math.ceil(td * dtype.itemsize / RECORD_BLOCK) * RECORD_BLOCK
+    mode = acqus.get("AQ_mod")
+    if mode not in (0, 1, 2, 3):
+        raise ValueError(f"Unsupported or missing direct AQ_mod: {mode}")
+    complex_data = mode in (1, 3)
+    td = acqus.get("TD")
+    if not isinstance(td, int) or td <= 0 or (complex_data and td % 2):
+        raise ValueError(f"Invalid TD={td} for direct AQ_mod={mode}")
+
+    indirect_dims = acqus.get("PARMODE")
+    if not isinstance(indirect_dims, int) or indirect_dims < 0:
+        raise ValueError(f"Unsupported or missing PARMODE: {indirect_dims}")
+    if (data_file.name == "ser") != (indirect_dims > 0):
+        raise ValueError(f"{data_file.name} does not match PARMODE={indirect_dims}")
+    records = 1
+    for axis in range(2, indirect_dims + 2):
+        header = expdir / f"acqu{axis}s"
+        if not header.is_file():
+            raise ValueError(f"{data_file.name} requires status header {header.name}")
+        axis_td = read_jcamp(header).get("TD", 0)
+        if not isinstance(axis_td, int) or axis_td <= 0:
+            raise ValueError(f"{header.name} requires a positive integer TD")
+        records *= axis_td
+
+    record_bytes = td * dtype.itemsize
+    stride = record_bytes + (-record_bytes % RECORD_BLOCK) if padded else record_bytes
+    expected_bytes = records * stride
+    actual_bytes = data_file.stat().st_size
+    if actual_bytes != expected_bytes:
+        raise ValueError(
+            f"{data_file.name} size {actual_bytes} does not match expected "
+            f"{expected_bytes} bytes ({records} records x {stride} bytes)"
+        )
     payload = data_file.read_bytes()
-    if len(payload) % stride:
-        raise ValueError(f"{data_file.name} size {len(payload)} is not a whole number of {stride}-byte records")
-    records = len(payload) // stride
-    rows = np.frombuffer(payload, dtype=np.uint8).reshape(records, stride)[:, : td * dtype.itemsize]
+    if len(payload) != expected_bytes:
+        raise ValueError(f"{data_file.name} changed size during read")
+    rows = np.frombuffer(payload, dtype=np.uint8).reshape(records, stride)[:, :record_bytes]
     values = rows.copy().view(dtype).astype(np.float64)
-    if int(acqus["DTYPA"]) == 0:
+    if acqus["DTYPA"] == 0:
         values *= 2.0 ** int(acqus.get("NC", 0))
-    return values[:, 0::2] + 1j * values[:, 1::2]
+    if complex_data:
+        return values[:, 0::2] + 1j * values[:, 1::2]
+    return values
 
 
 def _proc_files(procdir: Path, ndim: int) -> list[Path]:

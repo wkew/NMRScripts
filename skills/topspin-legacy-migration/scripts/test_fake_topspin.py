@@ -97,6 +97,14 @@ def test_script_replay_records_order_and_writes(tmp_path):
     assert [e["op"] for e in failing.events][-2:] == ["MSG", "EXIT"]
 
 
+def test_script_replay_propagates_explicit_exit_status(tmp_path):
+    script = tmp_path / "legacy.py"
+    script.write_text("import sys\nsys.exit(2)\n", encoding="utf-8")
+    with pytest.raises(SystemExit) as error:
+        FakeTopSpin().run_script(script)
+    assert error.value.code == 2
+
+
 def test_dialogs_need_scripted_answers():
     fake = FakeTopSpin(answers=[0])
     assert fake.CONFIRM("Delete?", "Really?") == 0

@@ -1,6 +1,6 @@
 # Bruker data facts
 
-Checked against TopSpin 4.5.0 on Windows using three sources: the shipped *Bruker NMR Data Formats* (v004) and *Commands and Parameters* manuals, the installation's `examdata` datasets, and the direct-I/O reader in `bruker_nmr_api` 2.0.0. Treat each item as the first hypothesis for another build or acquisition console. Confirm it against that build's files before relying on it. [scripts/bruker_read.py](../scripts/bruker_read.py) reads saved files. It leaves digital-filter correction and spectral processing to the caller.
+Checked against TopSpin 4.5.0 on Windows using the shipped *Bruker NMR Data Formats* (v004) and *Commands and Parameters* manuals and the installation's `examdata` datasets. Treat each item as the first hypothesis for another build or acquisition console. Confirm it against that build's files before relying on it. [scripts/bruker_read.py](../scripts/bruker_read.py) reads saved files. It leaves digital-filter correction and spectral processing to the caller.
 
 ## Parameter files
 
@@ -15,8 +15,8 @@ Checked against TopSpin 4.5.0 on Windows using three sources: the shipped *Bruke
 ## Raw data: `fid` and `ser`
 
 - `DTYPA` = 0: value = int32 × 2^`NC`. `DTYPA` = 2: float64, and `NC` is unused. Both types occur in the shipped examples, in 1D and nD data alike, so a reader must handle both.
-- Real and imaginary points alternate. `TD` counts both, so `TD` = 16384 gives 8192 complex points.
-- **Each FID record is padded to a 1024-byte boundary**, in `ser` and also in 1D `fid`. In `examdata/exam_DNMR_Me2NCOMe/10`, `TD` = 24948 int32 points make 99 792 bytes of data in a 100 352-byte file. Row stride = ceil(`TD` × bytes ÷ 1024) × 1024. The direct-I/O `ser` reader in `bruker_nmr_api` 2.0.0 reshapes a region request without skipping padding. Its full-vector path returns the stored data including padding.
+- Check the direct `AQ_mod`. Modes 1 and 3 store alternating real and imaginary values, so `TD` = 16384 gives 8192 complex samples. Modes 0 and 2 store real samples. [Public Bruker format reference](https://openreadout.github.io/openreadout/formats/bruker-nmr.html)
+- The shipped examples checked here use records padded to a 1024-byte boundary. In `examdata/exam_DNMR_Me2NCOMe/10`, `TD` = 24948 int32 points make 99 792 bytes of data in a 100 352-byte file. Compute the expected size from the acquisition status headers and the chosen record stride. The example reader expects complete files and uses the padded layout by default. Pass `padded=False` only for a source known to store unpadded records. A truncated padded file can have the same byte length as a complete unpadded one.
 - For a 2D dataset, `TD` in `acqu2s` is the number of stored records, counting each quadrature component. One hypercomplex increment in States or echo/antiecho is two records.
 - A digital filter delays the FID. For modern acquisitions, a valid `GRPDLY` in `acqus` gives the delay in complex sample intervals, and can be fractional. For older acquisitions without a usable `GRPDLY`, use a validated firmware table keyed by `DSPFVS` and `DECIM` before compensating. `exam_DNMR_Me2NCOMe` (`DSPFVS` = 12) is a shipped example. The reader can decode the FID independently of that correction. See the native `ft` comparison below for the phase sign and pivot.
 
@@ -30,8 +30,8 @@ Checked against TopSpin 4.5.0 on Windows using three sources: the shipped *Bruke
 ## Processed data
 
 - Files: `1r`/`1i`; `2rr`, `2ri`, `2ir`, `2ii`; `3rrr` and so on. `DTYPP` = 0: value = int32 × 2^`NC_proc`. The 4.5.0 examples and 5.0.0 live outputs checked here use int32. The quantization step for each stored component is **2^`NC_proc`**. Use this to set a tolerance for a write/read-back comparison.
-- 2D and 3D files are stored as tiles: `XDIM` points per axis, from each axis's proc file. Tiles are ordered with the acquisition axis fastest, and so are the points within each tile. For a 2D array `A[F1, F2]`, reshape to (SI1/X1, SI2/X2, X1, X2), transpose to (0, 2, 1, 3), then reshape to (SI1, SI2). The SDK's `_organizeProcFiles` does the same. Reading without reassembling the tiles gives a plausible-looking but scrambled spectrum. The 4.5.0 shipped 2D examples checked here use a single tile. Test multi-tile reassembly separately. The live comparison below used a prior native multi-tile output.
-- The ppm axis is left to right, high to low: ppm[i] = `OFFSET` − i × (`SW_p` / `SF`) / `SI` for i = 0 … `SI` − 1. This matches the SDK's `linspace(OFFSET, OFFSET - SW_p/SF, SI, endpoint=False)`. When the status parameters define an explicit axis, check `AXLEFT`, `AXRIGHT`, and `AXUNIT`. The reference reader uses those endpoints when they differ. The SDK's `getSW()` divides by `SFO1` rather than `SF`, so don't use it for processed axes.
+- 2D and 3D files are stored as tiles: `XDIM` points per axis, from each axis's proc file. Tiles are ordered with the acquisition axis fastest, and so are the points within each tile. For a 2D array `A[F1, F2]`, reshape to (SI1/X1, SI2/X2, X1, X2), transpose to (0, 2, 1, 3), then reshape to (SI1, SI2). Reading without reassembling the tiles gives a plausible-looking but scrambled spectrum. The 4.5.0 shipped 2D examples checked here use a single tile. Test multi-tile reassembly separately. The live comparison below used a prior native multi-tile output.
+- The ppm axis is left to right, high to low: ppm[i] = `OFFSET` − i × (`SW_p` / `SF`) / `SI` for i = 0 … `SI` − 1. When the status parameters define an explicit axis, check `AXLEFT`, `AXRIGHT`, and `AXUNIT`. The reference reader uses those endpoints when they differ.
 - For a stripped spectrum, check whether `SI` or `STSI` matches the file size before building the axis.
 
 ## Native processing checks

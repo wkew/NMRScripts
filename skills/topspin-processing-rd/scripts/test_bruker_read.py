@@ -56,18 +56,60 @@ def test_jcamp_arrays_strings_and_comments(tmp_path):
 def test_raw_records_remove_padding_and_scale(tmp_path, dtype_code, byte_order, dtype):
     # TD=6 points: 24 or 48 bytes per record, far from the 1024-byte boundary.
     rows = np.array([[1 + 2j, -3 + 4j, 5 - 6j], [7 + 0j, 0 - 8j, -9 + 1j]])
-    write_params(tmp_path / "acqus", {"TD": 6, "DTYPA": dtype_code, "BYTORDA": byte_order, "NC": 2})
+    write_params(tmp_path / "acqus", {"TD": 6, "DTYPA": dtype_code, "BYTORDA": byte_order,
+                                       "NC": 2, "AQ_mod": 3, "PARMODE": 1})
+    write_params(tmp_path / "acqu2s", {"TD": len(rows)})
     (tmp_path / "ser").write_bytes(padded_records(rows, dtype))
     raw = br.read_raw(tmp_path)
     scale = 4.0 if dtype_code == 0 else 1.0
     np.testing.assert_array_equal(raw, rows * scale)
 
 
+@pytest.mark.parametrize("mode", [0, 2])
+def test_raw_real_only_preserves_each_scalar(tmp_path, mode):
+    write_params(tmp_path / "acqus", {"TD": 3, "DTYPA": 0, "BYTORDA": 0,
+                                       "NC": 1, "AQ_mod": mode, "PARMODE": 0})
+    (tmp_path / "fid").write_bytes(np.array([1, 2, 3], dtype="<i4").tobytes() + bytes(1012))
+    raw = br.read_raw(tmp_path)
+    assert raw.dtype == np.float64
+    np.testing.assert_array_equal(raw, [[2, 4, 6]])
+
+
 def test_raw_rejects_inconsistent_file_size(tmp_path):
-    write_params(tmp_path / "acqus", {"TD": 6, "DTYPA": 0, "BYTORDA": 0, "NC": 0})
-    (tmp_path / "fid").write_bytes(b"\0" * 1000)
-    with pytest.raises(ValueError, match="whole number"):
+    write_params(tmp_path / "acqus", {"TD": 6, "DTYPA": 0, "BYTORDA": 0,
+                                       "NC": 0, "AQ_mod": 3, "PARMODE": 0})
+    (tmp_path / "fid").write_bytes(bytes(1000))
+    with pytest.raises(ValueError, match="does not match expected 1024 bytes"):
         br.read_raw(tmp_path)
+
+
+def test_raw_rejects_missing_direct_mode(tmp_path):
+    write_params(tmp_path / "acqus", {"TD": 4, "DTYPA": 0, "BYTORDA": 0, "PARMODE": 0})
+    (tmp_path / "fid").write_bytes(bytes(1024))
+    with pytest.raises(ValueError, match="missing direct AQ_mod"):
+        br.read_raw(tmp_path)
+
+
+def test_raw_multidimensional_records_use_all_indirect_headers(tmp_path):
+    write_params(tmp_path / "acqus", {"TD": 4, "DTYPA": 0, "BYTORDA": 0,
+                                       "AQ_mod": 1, "PARMODE": 2})
+    write_params(tmp_path / "acqu2s", {"TD": 2})
+    write_params(tmp_path / "acqu3s", {"TD": 128})
+    rows = np.arange(512).reshape(256, 2) * (1 - 2j)
+    ser = tmp_path / "ser"
+    padded = padded_records(rows, "<i4")
+    ser.write_bytes(padded)
+    np.testing.assert_array_equal(br.read_raw(tmp_path), rows)
+
+    # Four padded rows have the same size as all 256 rows without padding.
+    ser.write_bytes(padded[:4096])
+    with pytest.raises(ValueError, match="256 records x 1024 bytes"):
+        br.read_raw(tmp_path)
+
+    unpadded = np.column_stack((rows[:, 0].real, rows[:, 0].imag,
+                                rows[:, 1].real, rows[:, 1].imag))
+    ser.write_bytes(unpadded.astype("<i4").tobytes())
+    np.testing.assert_array_equal(br.read_raw(tmp_path, padded=False), rows)
 
 
 def tile(matrix: np.ndarray, xdim: tuple) -> np.ndarray:
