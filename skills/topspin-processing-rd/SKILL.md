@@ -1,6 +1,6 @@
 ---
 name: topspin-processing-rd
-description: Validate Bruker NMR data and TopSpin-compatible processing, reconstruction, or chemometrics. Use for NUS intake and benchmarking, numerical parity studies, and publishing new experiments or procnos with reproducible evidence.
+description: Validate Bruker NMR data and TopSpin-compatible processing, reconstruction, or chemometrics. Use for NUS intake and benchmarking, phase and quantitative validation, numerical parity studies, and publishing new experiments or procnos with reproducible evidence.
 ---
 
 # Validate TopSpin processing R&D
@@ -16,6 +16,8 @@ description: Validate Bruker NMR data and TopSpin-compatible processing, reconst
 - Pair methods on the same cases, masks or observations, processing profile, and scoring regions. Keep parameter selection inside training or retained observations and reserve independent comparisons for reporting. Include a simple baseline, such as zero fill for NUS, and a native or published reference when available. Explain differences in phasing, windows, zero filling, or extrapolation that make a saved reference non-equivalent.
 - Pick metrics that match the downstream use. For peak work measure signed weak-peak recovery, false detections at a comparable threshold or artifact budget, positions, and integrated volumes. For quantitative series measure the derived quantity, such as a fitted rate, and count failed fits. Whole-spectrum error can be dominated by strong signals. Report common-case denominators and reasons for exclusions, along with convergence, runtime, settings, seeds, and software versions.
 - Use retrospective sampling on complete uniform data to explore many masks cheaply. Use completed, genuinely sampled datasets to test whether the result transfers. Label those evidence types and scope any winner to the tested layouts, densities, and endpoints.
+
+- For signed spectra, phase-sensitive comparisons, or quantitative acceptance, follow [phase and quantitative validation](references/phase-validation.md). Use an independent signed control because a decoder error shared by fitting and scoring can leave held-out rankings intact.
 
 ## Verify the deliverable in its normal workflow
 

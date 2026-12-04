@@ -8,6 +8,14 @@ These skills capture workflows that recur when building TopSpin add-ons, evaluat
 | [topspin-processing-rd](topspin-processing-rd/SKILL.md) | You need to understand Bruker data, compare processing methods, or publish and verify derived spectra. |
 | [topspin-legacy-migration](topspin-legacy-migration/SKILL.md) | You need to recover the behavior of a legacy workflow, consolidate AU and Jython scripts, or port an algorithm across runtimes. |
 
+### Worked references
+
+| Task | Reference |
+| --- | --- |
+| Verify a signed spectrum after reconstruction | [Phase and quantitative validation](topspin-processing-rd/references/phase-validation.md) includes an executable synthetic control and a native comparison procedure. |
+| Run a reproducible native processing check | [Native processing smoke test](topspin-integration/references/native-processing-check.md) covers startup, target selection, and saved output. |
+| Validate a port of a numerical method | [Numerical port validation](topspin-legacy-migration/references/numerical-port-validation.md) applies a staged comparison to the public Whisky example. |
+
 Put repository-wide working rules in that repository’s `AGENTS.md`. Test commands, approved execution environments, and working-directory conventions are examples. Keep version-specific recipes and experimental findings in project documentation. Put a procedure in a skill when it applies across repositories and saves an agent from having to rediscover consequential decisions.
 
 The bundle uses general workflows and stock interface names. For public examples, use synthetic fixtures or data with documented redistribution terms. Check screenshots, logs, settings, and generated files for local paths and private identifiers before sharing them.

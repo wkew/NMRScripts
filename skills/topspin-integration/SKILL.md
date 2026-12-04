@@ -13,3 +13,5 @@ description: Discover, build, debug, or verify TopSpin integrations. Use for AU,
 - Start with one observable action on a marked disposable fixture, such as opening it or changing one visible feature. Validate the selected dataset and resulting artifact or display before adding a command sequence or optimizing it. Use an isolated processing installation or temporary profile when available. Keep the original installation and source datasets read-only during development probes.
 
 For native rendering, profile changes, or agent command dispatch, read [native integration and agent operations](references/native-operations.md).
+
+For testing a processing worker or SDK call through a running desktop, follow the [native processing smoke test](references/native-processing-check.md).
