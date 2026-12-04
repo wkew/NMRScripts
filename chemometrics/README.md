@@ -30,6 +30,8 @@ When ppm grids differ, the toolkit uses the first spectrum’s grid within the s
 
 ## Public Whisky example
 
+See the [public Whisky validation report](docs/whisky-validation.md) for before-and-after figures, reference comparisons, and timings.
+
 Use expno 13, procno 1 of William Kew and Dušan Uhrín’s *1D NMR of Scotch Whisky – Standard Sample Set, 2010–2014* (University of Edinburgh, 2019). Cite the dataset and paper when reusing the traces. [Public dataset and license](https://datashare.ed.ac.uk/items/95a4e3b6-054a-41f9-8a1c-6425b6d63431/full) · [Whisky study](https://doi.org/10.1016/j.foodchem.2019.125052)
 
 A live TopSpin 4.5.0 check on three common-grid Whisky spectra exercised all three methods and two output folders. TopSpin read back 15 derived procnos, including baseline estimates, within one processed-intensity quantization step. The input files were unchanged.
